@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESMO 2026 Countdown</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Floating color orbs */
+  body::before, body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.45;
+    animation: drift 8s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  body::before {
+    width: 420px; height: 420px;
+    background: radial-gradient(circle, #ff6fd8, #3813c2);
+    top: -100px; left: -100px;
+  }
+  body::after {
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, #00f5a0, #00d9f5);
+    bottom: -100px; right: -100px;
+    animation-delay: -4s;
+  }
+
+  .orb-mid {
+    position: fixed;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, #f9a825, #e040fb);
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.3;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: drift 10s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  @keyframes drift {
+    0%   { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(30px, 20px) scale(1.08); }
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 3rem 2rem;
+    max-width: 640px;
+    width: 100%;
+  }
+
+  /* Glass card */
+  .glass-card {
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 28px;
+    padding: 3rem 2.5rem 2.5rem;
+    box-shadow: 0 8px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 0.5rem;
+  }
+
+  .event-name {
+    font-size: 32px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #ff6fd8, #a0d9f5, #00f5a0, #f9a825);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shine 4s linear infinite;
+    margin-bottom: 2.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  @keyframes shine {
+    0%   { background-position: 0% center; }
+    100% { background-position: 300% center; }
+  }
+
+  .grid {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .box {
+    flex: 1;
+    min-width: 100px;
+    max-width: 130px;
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 18px;
+    padding: 1.4rem 1rem;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.15);
+    transition: transform 0.2s;
+  }
+  .box:hover { transform: translateY(-4px); }
+
+  .box:nth-child(1) .num { color: #ff9de2; }
+  .box:nth-child(2) .num { color: #80eaff; }
+  .box:nth-child(3) .num { color: #a0ffb8; }
+  .box:nth-child(4) .num { color: #ffd580; }
+
+  .num {
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    text-shadow: 0 0 20px currentColor;
+  }
+
+  .lbl {
+    font-size: 10px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 8px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .date-line {
+    font-size: 13px;
+    color: rgba(255,255,255,0.35);
+    margin-top: 0.25rem;
+    letter-spacing: 0.04em;
+  }
+
+  .done {
+    font-size: 24px;
+    font-weight: 600;
+    color: #00f5a0;
+    padding: 2rem;
+    text-shadow: 0 0 20px #00f5a0;
+  }
+
+  @media (max-width: 420px) {
+    .box { min-width: 75px; padding: 1rem 0.75rem; }
+    .num { font-size: 36px; }
+    .event-name { font-size: 24px; }
+    .glass-card { padding: 2rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+<div class="orb-mid"></div>
+<div class="container">
+  <div class="glass-card">
+    <p class="eyebrow">Counting down to</p>
+    <h1 class="event-name">ESMO 2026</h1>
+    <div class="grid" id="grid">
+      <div class="box"><div class="num" id="d">--</div><div class="lbl">Days</div></div>
+      <div class="box"><div class="num" id="h">--</div><div class="lbl">Hours</div></div>
+      <div class="box"><div class="num" id="m">--</div><div class="lbl">Minutes</div></div>
+      <div class="box"><div class="num" id="s">--</div><div class="lbl">Seconds</div></div>
+    </div>
+    <p class="date-line">October 22, 2026 &mdash; 6:00 PM</p>
+  </div>
+</div>
+
+<script>
+  const target = new Date('2026-10-22T18:00:00');
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function tick(){
+    const diff = target - new Date();
+    if(diff <= 0){
+      document.getElementById('grid').innerHTML = '<div class="done">🎉 The event has arrived!</div>';
+      return;
+    }
+    document.getElementById('d').textContent = pad(Math.floor(diff/86400000));
+    document.getElementById('h').textContent = pad(Math.floor((diff%86400000)/3600000));
+    document.getElementById('m').textContent = pad(Math.floor((diff%3600000)/60000));
+    document.getElementById('s').textContent = pad(Math.floor((diff%60000)/1000));
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
